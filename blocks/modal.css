@@ -1,5 +1,6 @@
 .modal {
   visibility: hidden;
+  opacity: 0.6;
   background-color: #00000080;
   position: fixed;
   top: 0;
@@ -14,12 +15,14 @@
 
 .modal :hover {
   cursor: pointer;
-  opacity: 0.6;
-  transition: visibility 0s ease-in-out 0.5s, opacity 0.5s ease-in-out;
+  opacity: 1;
+  transition: visibility 2s ease-in-out, opacity 2s ease-in-out;
 }
 
 .modal_is-opened {
   visibility: visible;
+  opacity: 1;
+  transition: visibility 2s ease-in-out, opacity 2s ease-in-out;
 }
 
 .modal_is-opened :hover {
@@ -46,11 +49,6 @@
   opacity: 40%;
   border: none;
   background-color: #fff;
-}
-
-.modal__close-button :hover {
-  opacity: 0.2;
-  cursor: pointer;
 }
 
 .modal__title {
@@ -117,10 +115,6 @@
   opacity: 1;
   background-color: rgba(33, 33, 33, 1);
   color: #fff;
-}
-
-.modal__submit-button :hover {
-  opacity: 0.1;
 }
 
 @media screen and (max-width: 730px) {
