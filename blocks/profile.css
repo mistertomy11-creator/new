@@ -59,8 +59,6 @@
 
 .profile__edit-button:hover {
   border: 1px dotted rgb(245, 243, 243);
-  opacity: 0.6;
-  transition: visibility 0s linear 0.5s, opacity 0.5s linear;
 }
 
 .profile__new-post-button {
@@ -83,7 +81,6 @@
 
 .profile__new-post-button:hover {
   background-color: rgba(5, 5, 5, 100%);
-  opacity: 100%;
 }
 
 @media screen and (max-width: 627px) {
