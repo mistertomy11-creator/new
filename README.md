@@ -1,9 +1,10 @@
-# Project 6: Spots
+# Project 8: Spots
 
 an image sharing site.
 
 Describe the projects and its funtionalty:
 #The projects contain some images the need to be transfer from figma to vs code to write the codes appropriately.
+github-link: @mistertomy11-creator.
 
 ### Overview
 
