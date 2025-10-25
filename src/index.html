@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="1-2 sentences" />
+    <meta name="author" content="Phostomy St Ilbert" />
+    <meta name="keywords" content="HTML, CSS" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <title>Spots</title>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="header">
+        <img
+          src="<%=require('./images/logo.svg')%>"
+          alt="Spot logo"
+          class="header__logo"
+        />
+      </header>
+
+      <main class="content">
+        <section class="profile page__section">
+          <div class="profile__avatar-container">
+            <button class="profile__avatar-btn">
+              <img
+                src="<%=require('./images/penavatar.svg')%>"
+                alt="Pencil icon"
+                class="profile__pencil-icon"
+              />
+            </button>
+            <img
+              src="<%=require('./images/avatar.jpg')%>"
+              alt="Bessie Coleman"
+              class="profile__avatar"
+            />
+          </div>
+          <div class="profile__column">
+            <h1 class="profile__name">Bessie Coleman</h1>
+            <p class="profile__description">Civil Aviator</p>
+            <button type="button" class="profile__edit-button">
+              <img
+                src="<%=require('./images/pencil.svg')%>"
+                alt="edit Profile"
+                class="profile__edit-icon"
+              />Edit Profile
+            </button>
+          </div>
+          <button type="button" class="profile__new-post-button">
+            <img
+              src="<%=require('./images/plus.svg')%>"
+              alt="plus icon"
+              class="profile__new-post-button-icon"
+            />New Post
+          </button>
+        </section>
+
+        <section class="cards page__section">
+          <ul class="cards__list">
+            <template id="card-template">
+              <li class="card">
+                <button class="card__delete-button" type="button"></button>
+                <img class="card__image" src="#" alt="" />
+                <div class="card__content">
+                  <h2 class="card__title"></h2>
+                  <button type="button" class="card__like-button"></button>
+                </div>
+              </li>
+            </template>
+          </ul>
+        </section>
+      </main>
+      <footer class="footer page__section">
+        <p class="footer__image">
+          <img
+            src="./images/Footerpic.svg"
+            alt="footer icon"
+            class="footer__icon"
+          />
+        </p>
+      </footer>
+      <div class="modal" id="edit-profile-modal">
+        <div class="modal__container">
+          <button type="button" class="modal__close-button">
+            <img
+              src="./images/close-icon.svg"
+              alt="close modal"
+              class="modal__close-icon"
+            />
+          </button>
+          <h3 class="modal__title">Edit profile</h3>
+          <form class="modal__form" id="edit-profile-form" novalidate>
+            <label for="profile-name-input" class="modal__label">
+              Name
+              <input
+                id="profile-name-input"
+                class="modal__input"
+                placeholder="Type your name"
+                type="text"
+                minlength="2"
+                maxlength="40"
+                required
+              />
+              <span id="profile-name-input-error" class="modal__error"></span>
+            </label>
+            <label for="profile-description-input" class="modal__label">
+              Description
+              <input
+                id="profile-description-input"
+                class="modal__input"
+                placeholder="Describe yourself"
+                type="text"
+                minlength="2"
+                maxlength="200"
+                required
+              />
+              <span
+                id="profile-description-input-error"
+                class="modal__error"
+              ></span>
+            </label>
+            <button type="submit" class="modal__submit-button">Save</button>
+          </form>
+        </div>
+      </div>
+      <div class="modal" id="new-post-modal">
+        <div class="modal__container">
+          <button type="button" class="modal__close-button">
+            <img
+              src="./images/close-icon.svg"
+              alt="close modal"
+              class="modal__close-icon"
+            />
+          </button>
+          <h4 class="modal__title">New post</h4>
+          <form class="modal__form" id="card-form" novalidate>
+            <label for="card-image-input" class="modal__label">
+              Image link
+              <input
+                id="card-image-input"
+                class="modal__input"
+                placeholder="Place a link to the picture"
+                type="url"
+                minlength="2"
+                maxlength="40"
+                required
+              />
+              <span id="card-image-input-error" class="modal__error"></span>
+            </label>
+            <label for="modal-caption-input" class="modal__label">
+              Caption
+              <input
+                id="modal-caption-input"
+                class="modal__input"
+                name="caption"
+                placeholder="Type your caption"
+                type="text"
+                minlength="2"
+                maxlength="40"
+                required
+              />
+              <span id="modal-caption-input-error" class="modal__error"></span>
+            </label>
+            <button class="modal__submit-button" type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal modal_type_preview" id="preview-modal">
+      <div class="modal__image-container">
+        <button
+          type="button"
+          class="modal__close-button modal__close-button_type_preview"
+        >
+          <img src="./images/x-btn-hover.svg" alt="close-icon" />
+        </button>
+        <img src="#" alt="" class="modal__image" />
+        <p class="modal__caption"></p>
+      </div>
+    </div>
+
+    <div class="modal" id="avatar-modal">
+      <div class="modal__container-avatar v">
+        <button type="button" alt="close modal" class="modal__close-button">
+          <img src="./images/x-btn-hover.svg" alt="close-icon" />
+        </button>
+        <img src="#" alt="" class="modal__image" />
+        <h3 class="modal__title">Edit profile avatar</h3>
+        <form class="modal__form" id="edit-avatar-form">
+          <label for="profile-avatar-input" class="modal__label-avatar">
+            Profile Picture
+            <input
+              id="profile-avatar-input"
+              class="modal__input-avatar"
+              name="avatar"
+              type="url"
+              placeholder="Paste the link to an image"
+              required
+            />
+            <span id="profile-avatar-input-error" class="modal__error"></span>
+          </label>
+          <button type="submit" class="modal__submit-button-avatar">
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="delete-modal">
+      <div class="modal__container-delete">
+        <button type="button" alt="close modal" class="modal__close-btn">
+          <img src="./images/Close-delete.svg" alt="close modal" />
+        </button>
+        <h3 class="modal__title-delete">
+          Are you sure you want to delete this image?
+        </h3>
+        <form class="modal__form" id="delete-form">
+          <div class="modal__flex">
+            <button class="modal__submit-delete" type="submit">Delete</button>
+            <button class="modal__submit-cancel" type="submit">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
